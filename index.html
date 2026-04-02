@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sembako Sentosa | Premium Market</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="brand-section">
+                <div class="logo-toko">
+                    <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/150/FFFFFF/2E7D32?text=LOGO'">
+                </div>
+                <div class="title-text">
+                    <h1>Sembako Sentosa</h1>
+                    <p>Pilihan Keluarga Indonesia</p>
+                </div>
+            </div>
+            <div class="cart-btn" id="cart-icon" onclick="bukaModal()">
+                <div class="cart-icon-wrapper">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span id="count">0</span>
+                </div>
+                <span class="cart-text">Keranjang</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h2>Masak Enak <br><span>Harga Hemat</span></h2>
+            <p>Stok dapur lengkap, pengiriman secepat kilat.</p>
+            <button class="btn-explore" onclick="document.getElementById('katalog').scrollIntoView({behavior:'smooth'})">Mulai Belanja <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <div class="container" id="katalog">
+        <div class="section-header">
+            <h2>Katalog Produk</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card" id="p1">
+                <div class="badge">Hot Item</div>
+                <div class="img-box"><img src="beras.jpg" alt="Beras" onerror="this.src='https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400'"></div>
+                <div class="info">
+                    <h3>Beras Premium 5kg</h3>
+                    <div class="flex-price">
+                        <span class="price">Rp 75.000</span>
+                        <button class="add-btn" onclick="tambahKeKeranjang('Beras Premium 5kg', 75000, 'p1')"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" id="p2">
+                <div class="img-box"><img src="minyak.jpg" alt="Minyak" onerror="this.src='https://images.unsplash.com/photo-1474979266404-7eaacbadcbaf?w=400'"></div>
+                <div class="info">
+                    <h3>Minyak Goreng 2L</h3>
+                    <div class="flex-price">
+                        <span class="price">Rp 34.000</span>
+                        <button class="add-btn" onclick="tambahKeKeranjang('Minyak Goreng 2L', 34000, 'p2')"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" id="p3">
+                <div class="img-box"><img src="telur.jpg" alt="Telur" onerror="this.src='https://images.unsplash.com/photo-1582722872445-41ea50bf5844?w=400'"></div>
+                <div class="info">
+                    <h3>Telur Ayam 1kg</h3>
+                    <div class="flex-price">
+                        <span class="price">Rp 28.000</span>
+                        <button class="add-btn" onclick="tambahKeKeranjang('Telur Ayam 1kg', 28000, 'p3')"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="bukaLoginAdmin()" class="admin-fab"><i class="fas fa-user-lock"></i></button>
+
+    <div id="modal-bayar" class="modal-blur">
+        <div class="modal-card">
+            <span class="close-x" onclick="tutupModal()">&times;</span>
+            
+            <div class="modal-body" id="view-checkout">
+                <div class="summary-side">
+                    <h3><i class="fas fa-shopping-cart"></i> Rincian Belanja</h3>
+                    <div id="daftar-belanja" class="order-list"></div>
+                    <div class="total-bar">
+                        <p>Total Bayar</p>
+                        <h2 id="total-harga">Rp 0</h2>
+                    </div>
+                </div>
+                <div class="form-side">
+                    <h3><i class="fas fa-map-marker-alt"></i> Data Pengiriman</h3>
+                    <form id="form-pesanan" onsubmit="prosesBayar(event)">
+                        <div class="input-wrapper">
+                            <input type="text" id="input-nama" required placeholder=" ">
+                            <label>Nama Lengkap</label>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="tel" id="input-telp" required placeholder=" ">
+                            <label>No WhatsApp</label>
+                        </div>
+                        <div class="input-wrapper">
+                            <textarea id="input-alamat" required placeholder=" "></textarea>
+                            <label>Alamat Lengkap</label>
+                        </div>
+                        <button type="submit" class="pay-btn">Pesan Sekarang <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="view-success" class="success-screen" style="display: none;">
+                <div class="success-anim">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Pesanan Terkirim!</h2>
+                <p>Admin akan segera menghubungi nomor WhatsApp Anda.</p>
+                <div class="order-id-box">ID: <strong id="res-id"></strong></div>
+                <button class="btn-done" onclick="selesaiBelanja()">Belanja Lagi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-admin" class="admin-overlay">
+        <div class="admin-card">
+            <h3>Admin Panel</h3>
+            <div class="input-wrapper">
+                <input type="password" id="pass-admin" required placeholder=" ">
+                <label>Password</label>
+            </div>
+            <p id="error-pass" style="display: none; color: #ff5252; font-size: 12px; margin-bottom: 10px;">Akses Ditolak!</p>
+            <div class="admin-btns">
+                <button onclick="tutupLoginAdmin()" class="btn-no">Batal</button>
+                <button onclick="cekPasswordAdmin()" class="btn-yes">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

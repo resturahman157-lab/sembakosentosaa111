@@ -1,0 +1,114 @@
+:root {
+    --primary: #2E7D32;
+    --accent: #FFD600;
+    --white: #ffffff;
+    --bg: #F8FAF9;
+    --text: #2c3e50;
+}
+
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+/* HEADER */
+header {
+    background: var(--primary);
+    position: sticky; top: 0; z-index: 1000;
+    padding: 10px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.header-container {
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.brand-section { display: flex; align-items: center; gap: 15px; }
+
+/* LOGO FULL KOTAK */
+.logo-toko { 
+    width: 90px; height: 90px; 
+    background: var(--white); border-radius: 12px; 
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.logo-toko img { width: 100%; height: 100%; object-fit: cover; }
+
+.title-text h1 { color: var(--white); margin: 0; font-size: 20px; font-weight: 800; }
+.title-text p { color: var(--accent); margin: 0; font-size: 11px; }
+
+.cart-btn {
+    background: var(--accent); color: #333; padding: 10px 20px;
+    border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    font-weight: 700; transition: 0.3s;
+}
+#count { background: #333; color: white; padding: 2px 8px; border-radius: 20px; font-size: 12px; }
+
+/* HERO */
+.hero-section { background: #E8F5E9; padding: 80px 20px; text-align: center; border-radius: 0 0 50px 50px; }
+.hero-content h2 { font-size: 40px; color: #1b5e20; margin: 0; line-height: 1.1; }
+.hero-content h2 span { background: #333; color: white; padding: 0 10px; border-radius: 8px; }
+.btn-explore { background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 50px; margin-top: 20px; cursor: pointer; font-weight: 600; }
+
+/* CATALOG */
+.container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+.product-card { background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; position: relative; border: 1px solid #eee; }
+.product-card:hover { transform: translateY(-10px); }
+.badge { position: absolute; top: 15px; left: 15px; background: #ff5252; color: white; font-size: 10px; padding: 5px 12px; border-radius: 50px; z-index: 5; }
+.img-box { height: 200px; }
+.img-box img { width: 100%; height: 100%; object-fit: cover; }
+.info { padding: 20px; }
+.flex-price { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+.price { font-weight: 800; color: #d32f2f; font-size: 20px; }
+.add-btn { background: #f0f0f0; border: none; width: 45px; height: 45px; border-radius: 15px; cursor: pointer; font-size: 20px; color: var(--primary); transition: 0.2s; }
+.add-btn:hover { background: var(--primary); color: white; }
+
+/* MODAL MODIFIED */
+.modal-blur { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+.modal-card { background: white; width: 100%; max-width: 850px; border-radius: 30px; position: relative; overflow: hidden; animation: zoomIn 0.3s ease; }
+@keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.close-x { position: absolute; top: 20px; right: 25px; font-size: 30px; cursor: pointer; color: #bbb; z-index: 100; }
+.modal-body { display: grid; grid-template-columns: 1fr 1fr; }
+.summary-side { background: #fcfcfc; padding: 40px; border-right: 1px solid #eee; }
+.form-side { padding: 40px; }
+
+.order-list { max-height: 200px; overflow-y: auto; margin-bottom: 20px; }
+.total-bar { background: #333; color: white; padding: 15px 25px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; }
+.total-bar h2 { color: var(--accent); margin: 0; }
+
+/* FORM FLOATING LABEL */
+.input-wrapper { position: relative; margin-bottom: 25px; }
+.input-wrapper input, .input-wrapper textarea { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 12px; outline: none; transition: 0.3s; background: transparent; }
+.input-wrapper textarea { height: 100px; resize: none; }
+.input-wrapper label { position: absolute; left: 15px; top: 15px; color: #aaa; transition: 0.3s; pointer-events: none; }
+.input-wrapper input:focus ~ label, .input-wrapper input:not(:placeholder-shown) ~ label,
+.input-wrapper textarea:focus ~ label, .input-wrapper textarea:not(:placeholder-shown) ~ label { top: -12px; left: 10px; font-size: 12px; background: white; padding: 0 8px; color: var(--primary); font-weight: 700; }
+.input-wrapper input:focus, .input-wrapper textarea:focus { border-color: var(--primary); }
+
+.pay-btn { width: 100%; background: var(--accent); border: none; padding: 18px; border-radius: 15px; font-weight: 800; font-size: 16px; cursor: pointer; transition: 0.3s; }
+.pay-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 214, 0, 0.4); }
+
+/* SUCCESS SCREEN */
+.success-screen { padding: 60px 20px; text-align: center; }
+.success-anim i { font-size: 100px; color: var(--primary); margin-bottom: 20px; animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+.order-id-box { background: #f0f0f0; display: inline-block; padding: 10px 25px; border-radius: 50px; margin: 20px 0; font-family: monospace; font-size: 18px; }
+.btn-done { background: var(--primary); color: white; border: none; padding: 15px 40px; border-radius: 50px; cursor: pointer; font-weight: 600; }
+
+/* BOLA ANIMASI */
+.bola-terbang { position: fixed; width: 35px; height: 35px; background: var(--accent); border-radius: 50%; z-index: 5000; transition: all 0.7s cubic-bezier(0.17, 0.67, 0.83, 0.67); border: 3px solid white; pointer-events: none; }
+
+/* ADMIN */
+.admin-fab { position: fixed; bottom: 30px; left: 30px; background: #333; color: white; width: 55px; height: 55px; border-radius: 50%; border: none; cursor: pointer; font-size: 20px; opacity: 0.6; transition: 0.3s; }
+.admin-fab:hover { opacity: 1; transform: scale(1.1); }
+.admin-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); z-index: 9999; align-items: center; justify-content: center; }
+.admin-card { background: white; padding: 40px; border-radius: 25px; width: 340px; text-align: center; }
+.btn-yes { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; font-weight: 700; flex: 1; }
+.btn-no { background: #eee; border: none; padding: 12px 20px; border-radius: 12px; cursor: pointer; }
+.admin-btns { display: flex; gap: 10px; }
+
+@media (max-width: 768px) {
+    .modal-body { grid-template-columns: 1fr; }
+    .summary-side { border-right: none; border-bottom: 1px solid #eee; padding: 25px; }
+    .form-side { padding: 25px; }
+    .cart-text { display: none; }
+    .logo-toko { width: 75px; height: 75px; }
+}
